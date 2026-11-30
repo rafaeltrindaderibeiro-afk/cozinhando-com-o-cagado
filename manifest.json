@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "cozinhando-com-o-cagado",
+  "title": "Cozinhando com o Cágado",
+  "author": "Rafael",
+  "authorClass": "8º B",
+  "discipline": "Educação Computacional",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["ciencias", "estados-fisicos", "cozinha", "sequencia", "restaurante"],
+  "description": "Ajude o Chef Cágado a preparar 8 receitas usando calor e frio para transformar os estados físicos dos ingredientes e bater a meta de R$ 500,00 no caixa.",
+  "instructions": "Leia o pedido do cliente e toque nos ingredientes e equipamentos (fogão ou freezer) na ordem certa para preparar o prato. Acerte os pedidos para acumular pelo menos R$ 500,00 no fim do dia.",
+  "duration": "3 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-30"
 }

@@ -1,48 +1,135 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozinhando com o Cágado</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho da cozinha com placar e botões de controle -->
+    <header class="cabecalho">
+      <div class="titulo-grupo">
+        <span class="icone-cagado" aria-hidden="true">🐢</span>
         <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
+          <h1>Cozinhando com o Cágado</h1>
+          <p class="subtitulo">Ciências: Mudanças de Estado Físico</p>
         </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
       </div>
-    </div>
 
-    <script src="game.js"></script>
-  </body>
+      <div class="controles-topo">
+        <button id="btn-tema" class="btn-icone" type="button" aria-label="Alternar tema claro ou escuro" title="Mudar tema">
+          🌓
+        </button>
+        <button id="btn-tela-cheia" class="btn-icone" type="button" aria-label="Alternar tela cheia" title="Tela cheia">
+          ⛶
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel de status do dia -->
+    <section class="painel-status" aria-label="Progresso do expediente">
+      <div class="cartao-status">
+        <span class="rotulo">Cliente</span>
+        <strong id="texto-rodada">1 / 8</strong>
+      </div>
+      <div class="cartao-status destaque-caixa">
+        <span class="rotulo">Caixa do Dia</span>
+        <strong id="texto-dinheiro">R$ 0 / R$ 500</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo">Acertos</span>
+        <strong id="texto-acertos">0</strong>
+      </div>
+    </section>
+
+    <!-- Tela Inicial -->
+    <section id="tela-inicio" class="tela ativa">
+      <div class="cartao-central">
+        <div class="chef-avatar" aria-hidden="true">🐢👨‍🍳</div>
+        <h2>Bem-vindo à Cozinha do Cágado!</h2>
+        <p>
+          Hoje temos <strong>8 clientes</strong> esperando pratos especiais. Para preparar cada receita, você vai usar o calor do fogão e o frio do freezer para transformar os ingredientes!
+        </p>
+        <div class="dica-rapida">
+          <strong>Meta do dia:</strong> Juntar pelo menos <strong>R$ 500,00</strong> no caixa atendendo os pedidos na ordem certa.
+        </div>
+        <button id="btn-comecar" class="btn-principal" type="button">Abrir o Restaurante</button>
+      </div>
+    </section>
+
+    <!-- Tela Principal do Jogo -->
+    <section id="tela-jogo" class="tela" hidden>
+      <!-- Área do Pedido do Cliente -->
+      <div class="cartao-pedido">
+        <div class="cabecalho-pedido">
+          <span id="cliente-emoji" class="emoji-cliente" aria-hidden="true">🧑🏽‍🎓</span>
+          <div>
+            <span class="etiqueta-pedido">Pedido #<span id="numero-pedido">1</span> • Vale <strong id="valor-pedido">R$ 80</strong></span>
+            <h2 id="nome-prato">Nome do Prato</h2>
+          </div>
+        </div>
+        <p id="descricao-pedido" class="texto-pedido">Descrição científica do pedido...</p>
+      </div>
+
+      <!-- Bancada de Montagem (Sequência escolhida pelo jogador) -->
+      <div class="area-bancada">
+        <div class="topo-bancada">
+          <h3>Sua Sequência de Preparo (<span id="contador-passos">0/3</span>)</h3>
+          <button id="btn-limpar" class="btn-secundario" type="button">Limpar Bancada</button>
+        </div>
+        <div id="slots-sequencia" class="slots-sequencia" aria-live="polite">
+          <!-- Os passos escolhidos aparecem aqui -->
+        </div>
+      </div>
+
+      <!-- Prateleira de Ingredientes e Equipamentos -->
+      <div class="area-opcoes">
+        <h3>Toque nos itens na ordem certa:</h3>
+        <div id="grade-botoes" class="grade-botoes">
+          <!-- Botões gerados pelo JavaScript -->
+        </div>
+      </div>
+
+      <!-- Barra de Ação e Feedback -->
+      <div class="area-acao">
+        <button id="btn-servir" class="btn-principal" type="button" disabled>Servir Prato ao Cliente</button>
+      </div>
+
+      <div id="caixa-feedback" class="caixa-feedback" role="alert" hidden>
+        <p id="texto-feedback"></p>
+        <button id="btn-proximo" class="btn-principal" type="button">Próximo Cliente</button>
+      </div>
+    </section>
+
+    <!-- Tela Final do Expediente -->
+    <section id="tela-fim" class="tela" hidden>
+      <div class="cartao-central">
+        <div id="emoji-final" class="chef-avatar" aria-hidden="true">🏆</div>
+        <h2 id="titulo-final">Fim do Expediente!</h2>
+        <p id="mensagem-final">Resultado do dia...</p>
+
+        <div class="resumo-final">
+          <div class="item-resumo">
+            <span>Total no Caixa:</span>
+            <strong id="final-dinheiro">R$ 0</strong>
+          </div>
+          <div class="item-resumo">
+            <span>Meta Exigida:</span>
+            <strong>R$ 500</strong>
+          </div>
+          <div class="item-resumo">
+            <span>Pedidos Corretos:</span>
+            <strong id="final-acertos">0 de 8</strong>
+          </div>
+        </div>
+
+        <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
